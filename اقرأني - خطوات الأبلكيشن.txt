@@ -1,0 +1,68 @@
+VOO Delivery — أبلكيشن أندرويد داخلي (من غير Google Play)
+================================================================
+
+الفكرة: صفحة صغيرة على GitHub Pages (ببلاش) بتفتح السيستم جواها ← PWABuilder بيحوّلها لملف APK ← بتبعت الـ APK للموظفين ويتسطب على الموبايل.
+أي تحديث للسيستم (Deploy ← New version) بيوصل للأبلكيشن لوحده — مش محتاج APK جديد.
+
+
+الخطوة 1 — حط لينك السيستم
+---------------------------
+افتح ملف config.js وبدّل PASTE_EXEC_URL_HERE بلينك الـ Deploy:
+Apps Script ← Deploy ← Manage deployments ← Web app ← URL (آخره /exec)
+مهم: لما تعمل تحديث للسيستم اعمل دايماً "Edit ← New version" (مش New deployment) علشان اللينك ما يتغيرش.
+
+
+الخطوة 2 — ارفع الصفحة على GitHub Pages
+---------------------------------------
+1) اعمل أكونت على github.com (ببلاش) — افتكر اسم اليوزر (مثلاً voodelivery).
+2) New repository ← اسمه لازم يبقى بالظبط:  اسم-اليوزر.github.io   (مثلاً voodelivery.github.io)
+   ← Public ← Create.
+3) Add file ← Upload files ← اسحب كل الملفات والفولدرات (index.html و config.js و manifest.webmanifest و sw.js وفولدر icons) ← Commit.
+4) الملفين اللي اسمهم بيبدأ بنقطة ممكن ما يترفعوش بالسحب، فاعملهم بإيدك:
+   • Add file ← Create new file ← اكتب الاسم:  .nojekyll  ← سيبه فاضي ← Commit.
+   • Add file ← Create new file ← اكتب الاسم:  .well-known/assetlinks.json  ← الصق محتوى الملف اللي في الفولدر ← Commit.
+5) Settings ← Pages ← Branch: main ← / (root) ← Save.
+6) استنى دقيقتين وافتح:  https://اسم-اليوزر.github.io  ← لازم السيستم يفتح جوه الصفحة.
+
+ملحوظة: الصفحة عامة، بس هي مجرد إطار — مفيش فيها أي بيانات، والدخول للسيستم بالكود والـ PIN زي ما هو.
+
+
+الخطوة 3 — اعمل الـ APK من PWABuilder
+------------------------------------
+1) افتح pwabuilder.com ← الصق  https://اسم-اليوزر.github.io  ← Start.
+2) Package For Stores ← Android ← Generate Package ← Options:
+   • Package ID:  com.voodelivery.app
+   • App name: VOO Delivery    • Launcher name: VOO
+   • Signing key: New (PWABuilder بيعمل مفتاح جديد) — اكتب اسمك واسم الشركة.
+3) Download ← هينزل ملف zip فيه:
+   • app-release-signed.apk  ← ده اللي بيتسطب على الموبايلات ✅
+   • app-release-bundle.aab  ← ده للـ Play Store — مش محتاجه
+   • signing.keystore + signing-key-info.txt  ← ⚠ احتفظ بيهم في مكان آمن (درايف خاص). من غيرهم مش هتعرف تعمل تحديث للأبلكيشن نفسه بعد كده.
+   • assetlinks.json  ← الخطوة الجاية
+
+
+الخطوة 4 — اربط الأبلكيشن بالصفحة (علشان شريط اللينك اللي فوق يختفي)
+-----------------------------------------------------------------
+افتح  .well-known/assetlinks.json  على GitHub ← ✏ Edit ← امسح اللي فيه والصق محتوى assetlinks.json اللي جه من PWABuilder ← Commit.
+لو ما عملتش الخطوة دي الأبلكيشن هيشتغل عادي بس هيظهر فوق شريط صغير فيه اللينك.
+
+
+الخطوة 5 — سطّب الأبلكيشن على الموبايلات
+--------------------------------------
+1) ابعت ملف app-release-signed.apk على الواتس أو الدرايف.
+2) على الموبايل: دوس على الملف ← لو طلب "السماح بالتثبيت من مصادر غير معروفة" ← اسمح ← Install.
+3) الأيقونة "VOO" هتظهر على الشاشة — بيفتح شاشة كاملة زي أي أبلكيشن.
+   (لازم يكون Chrome متسطب على الموبايل — موجود في أغلب الموبايلات)
+
+
+التحديثات
+---------
+• تحديث السيستم (Code.gs / Index.html ← Deploy ← New version): بيوصل للأبلكيشن لوحده. ✅
+• لو اللينك اتغير: عدّل config.js على GitHub بس — مش محتاج APK جديد.
+• لو عايز تغيّر الأيقونة أو الاسم: بدّل الصور في فولدر icons (نفس الأسماء والمقاسات) ← اعمل APK جديد من PWABuilder بنفس الـ signing.keystore (Signing key: Use mine).
+
+
+الأيقونات
+---------
+الأيقونات اللي في فولدر icons معمولة بالكحلي بتاع السيستم وكلمة VOO. لو عندك اللوجو الأصلي بدّلها بنفس الأسماء:
+icon-192.png (192×192) — icon-512.png (512×512) — icon-maskable-512.png (512×512، اللوجو في النص بمساحة فاضية حواليه) — apple-touch-icon.png (180×180) — favicon.png (64×64)
