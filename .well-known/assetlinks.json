@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.voodelivery.app",
+        "sha256_cert_fingerprints": ["A0:BD:4D:8E:89:E7:12:76:29:40:0A:BE:83:95:DB:29:8A:03:4E:6C:6B:BE:46:C6:DF:00:0D:64:5C:E8:B6:BB"]
+      }
+    }]
